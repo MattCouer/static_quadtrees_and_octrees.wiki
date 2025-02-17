@@ -82,3 +82,7 @@ func _ready() -> void:
 	octree_mi.mesh = octree_mesh
 	add_child(octree_mi)
 ```
+The result of `split_on_condition`
+![The result of split on condition](https://i.imgur.com/HSVh9qS.png)
+The result of `split_on_cell`
+![The result of split on cell](https://i.imgur.com/4rWuzh2.png)
