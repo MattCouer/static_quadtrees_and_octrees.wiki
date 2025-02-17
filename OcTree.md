@@ -86,3 +86,27 @@ The result of `split_on_condition`
 ![The result of split on condition](https://i.imgur.com/HSVh9qS.png)
 The result of `split_on_cell`
 ![The result of split on cell](https://i.imgur.com/4rWuzh2.png)
+
+The relevant code of this page:
+```gdscript
+func _ready() -> void:
+	var octree_root : OcTreeOctant = OcTreeOctant.new()
+	octree_root.center = Vector3.ZERO
+	octree_root.span = 25
+	var octree : OcTree = OcTree.new()
+	octree.root = octree_root
+	octree.maximum_depth = 3
+	octree.split_on_condition(func() -> bool: return true)
+	#octree.split_on_cell(func(cell : OcTreeOctant) -> bool: return cell.contains_point(Vector3.ZERO))
+	var octree_mesh : ArrayMesh = ArrayMesh.new()
+	octree_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, octree.gen_arrays())
+	#Material for ensured visibility
+	var octree_mat : StandardMaterial3D = StandardMaterial3D.new()
+	octree_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	octree_mat.albedo_color = Color.SKY_BLUE
+	octree_mesh.surface_set_material(0, octree_mat)
+
+	var octree_mi : MeshInstance3D = MeshInstance3D.new()
+	octree_mi.mesh = octree_mesh
+	add_child(octree_mi)
+```
