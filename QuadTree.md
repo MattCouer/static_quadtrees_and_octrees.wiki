@@ -7,7 +7,7 @@ This section will be a quick-start on how to create, subdivide an QuadTree accor
 
 We will doing this inside of a `_ready()` function of any Redot `Node`.
 
-Before creating an `QuadTree ` structure we need to create it's root which is of the type `QuadTreeQuadrant`:
+Before creating an `QuadTree` structure we need to create it's root which is of the type `QuadTreeQuadrant`:
 
 ```gdscript
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _ready() -> void:
 	quadtree_root.span = 500
 ```
 
-Here we've created an `QuadTreeQuadrant` with a position at the world origin and a span of 25. A span of any cell is it's distance from it's center.
+Here we've created an `QuadTreeQuadrant` with a position at the world origin and a span of 500. A span of any cell is it's distance from it's center.
 The position and span of the root will matter when displaying the `QuadTree` and of course when we want to spatially query it or it's children.
 It's immediate children will be affected as they will be a subdivision of root, and in turn their children will be affected by the resulting center and span, until finally the maximum depth is reached.
 
