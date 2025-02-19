@@ -138,6 +138,8 @@ The result of split on cell with a maximum depth of 5
 The result of split on cell with a maximum depth of 8
 ![The result of split on cell with greater maximum depth](https://i.imgur.com/cK3F1mn.png)
 
+Redot Engine Logo by Asrorul Irsyad
+
 The relevant code of this page:
 ```gdscript
 func _ready() -> void:
